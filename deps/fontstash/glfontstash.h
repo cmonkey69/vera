@@ -32,12 +32,13 @@
 
 #include "vera/window.h"
 
-#ifdef __APPLE__
-#define GL_VERTEX_ARRAY_BINDING GL_VERTEX_ARRAY_BINDING_APPLE
-#define glGenVertexArrays glGenVertexArraysAPPLE
-#define glBindVertexArray glBindVertexArrayAPPLE
-#define glDeleteVertexArrays glDeleteVertexArraysAPPLE
-#endif
+// not needed as these relate to a GL 2.1 profile
+// #ifdef __APPLE__
+// #define GL_VERTEX_ARRAY_BINDING GL_VERTEX_ARRAY_BINDING_APPLE
+// #define glGenVertexArrays glGenVertexArraysAPPLE
+// #define glBindVertexArray glBindVertexArrayAPPLE
+// #define glDeleteVertexArrays glDeleteVertexArraysAPPLE
+// #endif
 
 typedef unsigned int fsuint;
 
