@@ -5,6 +5,7 @@
 
 // DEFAULT SHADERS
 // -----------------------------------------------------
+// default vert shader for a GL 2.1 profile
 const std::string default_vert = R"(
 #ifdef GL_ES
 precision mediump float;
@@ -50,6 +51,7 @@ void main(void) {
 }
 )";
 
+// default vert shader for a GL 4.1 core profile
 const std::string default_vert_300 = R"(
 #ifdef GL_ES
 precision mediump float;
@@ -95,6 +97,7 @@ void main(void) {
 }
 )";
 
+// default frag shader for a GL 2.1 profile
 const std::string default_frag = R"(
 #ifdef GL_ES
 precision mediump float;
@@ -115,6 +118,31 @@ void main(void) {
     color.rgb = vec3(st.x,st.y,abs(sin(u_time)));
     
     gl_FragColor = color;
+}
+)";
+
+// default frag shader for a GL 4.1 core profile
+const std::string default_frag_300 = R"(
+#ifdef GL_ES
+precision mediump float;
+#endif
+
+uniform vec2    u_resolution;
+uniform vec2    u_mouse;
+uniform float   u_time;
+
+in vec2         v_texcoord;
+out vec4        fragColor;
+
+void main(void) {
+    vec4 color = vec4(vec3(0.0), 1.0);
+    vec2 pixel = 1.0/u_resolution.xy;
+    vec2 st = gl_FragCoord.xy * pixel;
+    vec2 uv = v_texcoord;
+
+    color.rgb = vec3(st.x,st.y,abs(sin(u_time)));
+    
+    fragColor = color;
 }
 )";
 
