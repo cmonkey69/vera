@@ -392,7 +392,7 @@ void points(const std::vector<glm::vec2>& _positions, Shader* _program) {
 #else
 
     #if !defined(PLATFORM_RPI) && !defined(DRIVER_DRM) && !defined(_WIN32) && !defined(__EMSCRIPTEN__)
-    glEnable(GL_POINT_SPRITE);
+//    glEnable(GL_POINT_SPRITE);    // GL_POINT_SPRITE is NOT available in a GL 4.1 core profile, so we get rid of it here
     glEnable(GL_VERTEX_PROGRAM_POINT_SIZE);
     #endif
 
@@ -418,7 +418,7 @@ void points(const std::vector<glm::vec3>& _positions, Shader* _program) {
     vbo.render(_program);
 #else
     #if !defined(PLATFORM_RPI) && !defined(DRIVER_DRM) && !defined(_WIN32)
-    glEnable(GL_POINT_SPRITE);
+//    glEnable(GL_POINT_SPRITE);    // GL_POINT_SPRITE is NOT available in a GL 4.1 core profile, so we get rid of it here
     glEnable(GL_VERTEX_PROGRAM_POINT_SIZE);
     #endif
     const GLint location = _program->getAttribLocation("a_position");
@@ -684,23 +684,28 @@ void lineBoundingBox(const glm::vec4& _bbox, Shader* _program) {
 }
 
 // 2D PRIMITIVES
-void triangle(float _x1, float _y1, float _x2, float _y2, float _x3, float _y3, Shader* _program) {
+void triangle(float _x1, float _y1, float _x2, float _y2, float _x3, float _y3, Shader* _program) 
+{
     triangle(glm::vec2(_x1,_y1), glm::vec2(_x2, _y2), glm::vec2(_x3, _y3), _program);
 }
-void triangle(const glm::vec2& _a, const glm::vec2& _b, const glm::vec2& _c, Shader* _program) {
+void triangle(const glm::vec2& _a, const glm::vec2& _b, const glm::vec2& _c, Shader* _program) 
+{
     std::vector<glm::vec2> pts = {_a, _b, _c};
     triangles(pts, _program);
 }
-void triangle(float _x1, float _y1, float _z1, float _x2, float _y2, float _z2, float _x3, float _y3, float _z3, Shader* _program) {
+void triangle(float _x1, float _y1, float _z1, float _x2, float _y2, float _z2, float _x3, float _y3, float _z3, Shader* _program) 
+{
     triangle(glm::vec3(_x1,_y1, _z1), glm::vec3(_x2, _y2, _z2), glm::vec3(_x3, _y3, _z3), _program);
 }
 
-void triangle(const glm::vec3& _a, const glm::vec3& _b, const glm::vec3& _c, Shader* _program) {
+void triangle(const glm::vec3& _a, const glm::vec3& _b, const glm::vec3& _c, Shader* _program) 
+{
     std::vector<glm::vec3> pts = {_a, _b, _c};
     triangles(pts, _program);
 }
 
-void triangle(const glm::vec2& _center, float angle, float _radius,  Shader* _program) {
+void triangle(const glm::vec2& _center, float angle, float _radius,  Shader* _program) 
+{
     std::vector<glm::vec2> pts;
     for (int i = 0; i < 3; i++) {
         float a = angle + TWO_PI / 3.0f * i;
@@ -709,7 +714,8 @@ void triangle(const glm::vec2& _center, float angle, float _radius,  Shader* _pr
     triangles(pts, _program);
 }
 
-void triangle(const glm::vec3& _center, float angle, float _radius,  Shader* _program) {
+void triangle(const glm::vec3& _center, float angle, float _radius,  Shader* _program) 
+{
     std::vector<glm::vec3> pts;
     for (int i = 0; i < 3; i++) {
         float a = angle + TWO_PI / 3.0f * i;
@@ -718,7 +724,8 @@ void triangle(const glm::vec3& _center, float angle, float _radius,  Shader* _pr
     triangles(pts, _program);
 }
 
-void triangle(const glm::vec3& _center, glm::vec3 _up, float _radius, Shader* _program) {
+void triangle(const glm::vec3& _center, glm::vec3 _up, float _radius, Shader* _program) 
+{
     glm::vec3 a = _center + _up * _radius;
     glm::vec3 b = _center + glm::normalize( glm::cross(_up, glm::vec3(0.0f, 0.0f, 1.0f)) ) * _radius * 0.5f;
     glm::vec3 c = _center + glm::normalize( glm::cross(_up, glm::vec3(0.0f, 0.0f, -1.0f)) ) * _radius * 0.5f;
@@ -726,7 +733,8 @@ void triangle(const glm::vec3& _center, glm::vec3 _up, float _radius, Shader* _p
     triangles(pts, _program);
 }
 
-void triangles(const std::vector<glm::vec2>& _positions, Shader* _program) {
+void triangles(const std::vector<glm::vec2>& _positions, Shader* _program) 
+{
     if (_program == nullptr)
         _program = fillShader();
 
@@ -747,7 +755,8 @@ void triangles(const std::vector<glm::vec2>& _positions, Shader* _program) {
 #endif
 }
 
-void triangles(const std::vector<glm::vec3>& _positions, Shader* _program) {
+void triangles(const std::vector<glm::vec3>& _positions, Shader* _program) 
+{
     if (_program == nullptr)
         _program = fillShader();
 
@@ -773,8 +782,13 @@ void rectAlign(HorizontalAlign _align) { shapeHAlign = _align; }
 VerticalAlign rectVerticalAlign() { return shapeVAlign; }
 HorizontalAlign rectHorizontalAlign() { return shapeHAlign; }
 
-void rect(const glm::vec2& _pos, const glm::vec2& _size, Shader* _program) { rect(_pos.x, _pos.y, _size.x, _size.y, _program); }
-void rect(float _x, float _y, float _w, float _h, Shader* _program) {
+void rect(const glm::vec2& _pos, const glm::vec2& _size, Shader* _program) 
+{ 
+    rect(_pos.x, _pos.y, _size.x, _size.y, _program); 
+}
+
+void rect(float _x, float _y, float _w, float _h, Shader* _program) 
+{
     if (shapeHAlign == ALIGN_CENTER)
         _x -= _w * 0.5f;
     else if (shapeHAlign == ALIGN_RIGHT)
@@ -799,7 +813,8 @@ void rect(float _x, float _y, float _w, float _h, Shader* _program) {
         line(coorners, _program);
 }
 
-void rect(const BoundingBox& _bbox, Shader* _program) {
+void rect(const BoundingBox& _bbox, Shader* _program) 
+{
     if (_program == nullptr)
         _program = fillShader();
 
@@ -820,16 +835,19 @@ void rect(const BoundingBox& _bbox, Shader* _program) {
 }
 
 // SQUARE
-void square(float _x, float _y, float _s, Shader* _program) {
+void square(float _x, float _y, float _s, Shader* _program) 
+{
     rect(_x, _y, _s, _s, _program);
 }
 
 // QUAD
-void quad(float _x1, float _y1, float _x2, float _y2, float _x3, float _y3, float _x4, float _y4, Shader* _program) {
+void quad(float _x1, float _y1, float _x2, float _y2, float _x3, float _y3, float _x4, float _y4, Shader* _program) 
+{
     quad(glm::vec2(_x1, _y1), glm::vec2(_x2, _y2), glm::vec2(_x3, _y3), glm::vec2(_x4, _y4), _program);
 }
 
-void quad(const glm::vec2& _p1, const glm::vec2& _p2, const glm::vec2& _p3, const glm::vec2& _p4, Shader* _program) {
+void quad(const glm::vec2& _p1, const glm::vec2& _p2, const glm::vec2& _p3, const glm::vec2& _p4, Shader* _program) 
+{
     if (fill_enabled) {
         std::vector<glm::vec2> tris = { _p1, _p2, _p3, _p3, _p4, _p1 };
         triangles(tris, _program);
@@ -840,11 +858,13 @@ void quad(const glm::vec2& _p1, const glm::vec2& _p2, const glm::vec2& _p3, cons
     }
 }
 
-void quad(float _x1, float _y1, float _z1, float _x2, float _y2, float _z2, float _x3, float _y3, float _z3, float _x4, float _y4, float _z4, Shader* _program) {
+void quad(float _x1, float _y1, float _z1, float _x2, float _y2, float _z2, float _x3, float _y3, float _z3, float _x4, float _y4, float _z4, Shader* _program) 
+{
     quad(glm::vec3(_x1, _y1, _z1), glm::vec3(_x2, _y2, _z2), glm::vec3(_x3, _y3, _z3), glm::vec3(_x4, _y4, _z4), _program);
 }
 
-void quad(const glm::vec3& _p1, const glm::vec3& _p2, const glm::vec3& _p3, const glm::vec3& _p4, Shader* _program) {
+void quad(const glm::vec3& _p1, const glm::vec3& _p2, const glm::vec3& _p3, const glm::vec3& _p4, Shader* _program) 
+{
     if (fill_enabled) {
         std::vector<glm::vec3> tris = { _p1, _p2, _p3, _p3, _p4, _p1 };
         triangles(tris, _program);
@@ -856,7 +876,8 @@ void quad(const glm::vec3& _p1, const glm::vec3& _p2, const glm::vec3& _p3, cons
 }
 
 // CIRCLES
-void circleResolution(int _resolution) {
+void circleResolution(int _resolution) 
+{
     cached_circle_coorners.clear();
     const float angleStep = TWO_PI / (float)_resolution;
     for (int i = 0; i < _resolution; i++) {
@@ -865,8 +886,13 @@ void circleResolution(int _resolution) {
     }
 }
 
-void circle(float _x, float _y, float _radius, Shader* _program) { circle(glm::vec2(_x, _y), _radius, _program); }
-void circle(const glm::vec2& _pos, float _radius, Shader* _program) {
+void circle(float _x, float _y, float _radius, Shader* _program)
+{ 
+    circle(glm::vec2(_x, _y), _radius, _program); 
+}
+
+void circle(const glm::vec2& _pos, float _radius, Shader* _program) 
+{
     if (cached_circle_coorners.size() == 0)
         circleResolution();
     
@@ -895,8 +921,13 @@ void circle(const glm::vec2& _pos, float _radius, Shader* _program) {
 }
 
 // ELLIPSE
-void ellipse(float _x, float _y, float _w, float _h, Shader* _program) { ellipse(glm::vec2(_x, _y), _w, _h, _program); }
-void ellipse(const glm::vec2& _pos, float _w, float _h, Shader* _program) {
+void ellipse(float _x, float _y, float _w, float _h, Shader* _program)
+{ 
+    ellipse(glm::vec2(_x, _y), _w, _h, _program); 
+}
+
+void ellipse(const glm::vec2& _pos, float _w, float _h, Shader* _program) 
+{
     if (cached_circle_coorners.size() == 0)
         circleResolution();
 
@@ -924,7 +955,8 @@ void ellipse(const glm::vec2& _pos, float _w, float _h, Shader* _program) {
 }
 
 // ARC
-void arc(float _x, float _y, float _w, float _h, float _start, float _stop, ArcMode _mode, Shader* _program) {
+void arc(float _x, float _y, float _w, float _h, float _start, float _stop, ArcMode _mode, Shader* _program) 
+{
     if (cached_circle_coorners.size() == 0)
         circleResolution();
 
