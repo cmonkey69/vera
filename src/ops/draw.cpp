@@ -1742,7 +1742,7 @@ Shader* shader(Shader* _program) {
         _program->setUniform("u_shape", points_shape);
         _program->setUniform("u_color", fill_color);
         #if !defined(PLATFORM_RPI) && !defined(DRIVER_DRM) && !defined(_WIN32) && !defined(__EMSCRIPTEN__)
-        glEnable(GL_POINT_SPRITE);
+//        glEnable(GL_POINT_SPRITE);    // GL_POINT_SPRITE is NOT available in a 4.1 core profile, so we get rid of it here
         glEnable(GL_VERTEX_PROGRAM_POINT_SIZE);
         #endif
     }
