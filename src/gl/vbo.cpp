@@ -365,6 +365,7 @@ void Vbo::render(Shader* _shader) {
         glDrawArrays(m_drawMode, 0, m_nVertices);
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
 }
