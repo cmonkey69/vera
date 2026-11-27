@@ -5,7 +5,7 @@
 
 // DEFAULT SHADERS
 // -----------------------------------------------------
-// default vert shader for a GL 2.1 profiles
+// default vert shader for a GL 2.1 profile
 const std::string default_vert = R"(
 #ifdef GL_ES
 precision mediump float;
