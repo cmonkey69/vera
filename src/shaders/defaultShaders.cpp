@@ -109,7 +109,10 @@ std::string getDefaultSrc( DefaultShaders _type ) {
             rta += default_vert_300;
     }
     else if (_type == FRAG_DEFAULT) {
-        rta += default_frag;
+        if (versionNumber < 130)
+            rta += default_frag;
+        else if (versionNumber >= 130)
+            rta += default_frag_300;
     }
     else if (_type == FRAG_DEFAULT_TEXTURE) {
         rta += default_texture_frag;
