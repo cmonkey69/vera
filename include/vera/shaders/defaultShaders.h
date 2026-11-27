@@ -1,7 +1,8 @@
 #pragma once
 
 #if defined(__APPLE__)
-#define DEFAULT_GLSL_VERSION_NUMBER 110
+// in theory this could be changed to 150 but 410 gives more shader functionality
+#define DEFAULT_GLSL_VERSION_NUMBER 410    // was originally 110
 
 #elif defined(__EMSCRIPTEN__)
 #define DEFAULT_GLSL_VERSION_NUMBER 100
