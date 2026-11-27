@@ -2099,7 +2099,7 @@ const std::string& getExtensions() {
     for (GLint i = 0; i < num_extensions; ++i) {
         const GLubyte* ext = glGetStringi(GL_EXTENSIONS, (GLuint)i);
         if (ext) {
-            printf("Extension %d: %s\n", i, (const char*)ext);
+            printf("\n%s", (const char*)ext);
         }
     }
     return properties.extensions;
