@@ -2092,7 +2092,21 @@ const std::string& getGLSLVersion() {
 }
 
 const std::string& getExtensions() { 
-    if (properties.extensions == "") properties.extensions = std::string((const char*)glGetString(GL_EXTENSIONS));
+#if defined(__APPLE__)
+    GLint num_extensions = 0;
+    glGetIntegerv(GL_NUM_EXTENSIONS, &num_extensions);
+
+    for (GLint i = 0; i < num_extensions; ++i) {
+        const GLubyte* ext = glGetStringi(GL_EXTENSIONS, (GLuint)i);
+        if (ext) {
+            printf("Extension %d: %s\n", i, (const char*)ext);
+        }
+    }
+    return properties.extensions;
+#endif
+    // the below approach will NOT work in a core profile, need to do it as above
+    if (properties.extensions == "") 
+        properties.extensions = std::string((const char*)glGetString(GL_EXTENSIONS));
     return properties.extensions; 
 }
 
