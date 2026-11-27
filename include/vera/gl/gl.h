@@ -65,20 +65,22 @@
     #define GL_RGBA32F                  0x8814
 
     #define GL_SILENCE_DEPRECATION
-    #include <OpenGL/gl.h>
-    #include <OpenGL/glext.h>
+// change gl.h/glext.h to gl3.h/gl3ext.h for a GL 4.1 core pipeline
+    #include <OpenGL/gl3.h>
+    #include <OpenGL/gl3ext.h>
 
     #define GL_RGBA32UI                 0x8D70
     #define GL_RGBA_INTEGER             0x8D99
     #define GL_ANY_SAMPLES_PASSED       0x8C2F
 
-    #define glDeleteVertexArrays        glDeleteVertexArraysAPPLE
-    #define glGenVertexArrays           glGenVertexArraysAPPLE
-    #define glBindVertexArray           glBindVertexArrayAPPLE
+// comment out these defines as they're only needed for a GL 2.1 pipeline
+//    #define glDeleteVertexArrays        glDeleteVertexArraysAPPLE
+//    #define glGenVertexArrays           glGenVertexArraysAPPLE
+//    #define glBindVertexArray           glBindVertexArrayAPPLE
 
-    #define glVertexAttribIPointer      glVertexAttribIPointerEXT
-    #define glVertexAttribDivisor       glVertexAttribDivisorARB
-    #define glDrawArraysInstanced       glDrawArraysInstancedARB
+//    #define glVertexAttribIPointer      glVertexAttribIPointerEXT
+//    #define glVertexAttribDivisor       glVertexAttribDivisorARB
+//    #define glDrawArraysInstanced       glDrawArraysInstancedARB
     
 // WINDOWS
 #elif defined(_WIN32)
