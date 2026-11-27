@@ -55,8 +55,9 @@ static bool                     bControl        = false;
     #if defined(__APPLE__)
         #define GL_PROGRAM_BINARY_LENGTH 0x8741
         #include <GLFW/glfw3.h>
-        #include <OpenGL/gl.h>
-        #include <OpenGL/glext.h>
+// change gl.h/glext.h to gl3.h/gl3ext.h to fix the broken GL 4.1 core pipeline on macOS
+        #include <OpenGL/gl3.h>
+        #include <OpenGL/gl3ext.h>
 
     #elif defined(_WIN32)
         #include <GL/glew.h>
@@ -86,6 +87,9 @@ static bool                     bControl        = false;
     static GLuint                   msaa_fbo        = 0;
     static GLuint                   msaa_color_rbo  = 0;
     static GLuint                   msaa_depth_rbo  = 0;
+
+    // VERY IMPORTANT TO HAVE A BOUND VAO ON GL >= 3.2!!!!
+    static GLuint                   my_vao = 0;
 
     #if defined(PLATFORM_RPI)
     #include "GLFW/glfw3native.h"
@@ -1357,6 +1361,14 @@ int initGL(WindowProperties _prop) {
         exit(-1);
     }
 
+    // Hard-code a 4.1 core profile if running on macOS
+    // This saves you having to enter '--major 4 --minor 1' on the command line
+    // As this fork will end up being a pure 4.1 rendering pipeline, with no way back to legacy 2.1, it makes sense
+    #if defined(__APPLE__)
+        properties.major = 4;
+        properties.minor = 1;
+    #endif
+    
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, properties.major);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, properties.minor);
     glfwWindowHint(GLFW_SRGB_CAPABLE, GLFW_TRUE);
@@ -1445,6 +1457,13 @@ int initGL(WindowProperties _prop) {
     else {
         window = glfwCreateWindow(properties.screen_width, properties.screen_height, "", NULL, NULL);
 
+        // moved this block of code up a little as we need to terminate immediately if GLFW window creation fails
+        if (!window) {
+            glfwTerminate();
+            std::cerr << "ABORT: GLFW create window failed" << std::endl;
+            exit(-1);
+        }
+        
         #if !defined(__EMSCRIPTEN__)
         if (properties.screen_x == -1)
             properties.screen_x = getDisplayWidth() / 2 - properties.screen_width / 2;
@@ -1458,14 +1477,14 @@ int initGL(WindowProperties _prop) {
             glfwSetWindowPos(window, properties.screen_x, properties.screen_y);
         #endif
     }
-
-    if (!window) {
-        glfwTerminate();
-        std::cerr << "ABORT: GLFW create window failed" << std::endl;
-        exit(-1);
-    }
-
+    
     glfwMakeContextCurrent(window);
+
+    // VERY VERY VERY IMPORTANT!!!
+    // We MUST have a bound vao for a GL >= 3.2 core profile BEFORE performing any rendering whatsoever
+    glGenVertexArrays(1, &my_vao);
+    glBindVertexArray(my_vao);
+    
     #if defined(_WIN32)
         glewInit();
     #endif
