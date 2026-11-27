@@ -711,11 +711,8 @@ void glfonsDraw(FONScontext* ctx) {
     glActiveTexture(GL_TEXTURE0 + ATLAS_TEXTURE_SLOT);
     glGetIntegerv(GL_TEXTURE_BINDING_2D, (GLint*) &textureUnit0);
 #ifndef FONS_NO_VAO
-    #ifdef __APPLE__
-    glGetIntegerv(GL_VERTEX_ARRAY_BINDING_APPLE, &boundVertexArray);
-    #else
+    // remove the __APPLE__ check here as it's related to the GL 2.1 profile
     glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &boundVertexArray);
-    #endif
 #endif
     glGetIntegerv(GL_BLEND_SRC_RGB, &blendSrcRGB);
     glGetIntegerv(GL_BLEND_DST_RGB, &blendDstRGB);
