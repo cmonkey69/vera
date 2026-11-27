@@ -65,7 +65,7 @@
     #define GL_RGBA32F                  0x8814
 
     #define GL_SILENCE_DEPRECATION
-// change gl.h/glext.h to gl3.h/gl3ext.h for a GL 4.1 core pipeline
+// change gl.h/glext.h to gl3.h/gl3ext.h to fix the broken GL 4.1 core pipeline on macOS
     #include <OpenGL/gl3.h>
     #include <OpenGL/gl3ext.h>
 
