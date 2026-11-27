@@ -349,7 +349,7 @@ void Vbo::render(Shader* _shader) {
 
 #if !defined(PLATFORM_RPI) && !defined(DRIVER_DRM) && !defined(_WIN32) && !defined(__EMSCRIPTEN__)
     if (m_drawMode == GL_POINTS) {
-        glEnable(GL_POINT_SPRITE);
+//        glEnable(GL_POINT_SPRITE);    // GL_POINT_SPRITE is NOT avaialble in a GL 4.1 core profile, so we get rid of it here
         glEnable(GL_VERTEX_PROGRAM_POINT_SIZE);
     }
 #endif
