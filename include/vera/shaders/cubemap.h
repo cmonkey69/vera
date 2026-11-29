@@ -59,7 +59,7 @@ in      vec4        v_position;
 out     vec4        fragColor;
 
 void main(void) {
-    vec4 reflection = textureCube(u_cubeMap, v_position.xyz);
+    vec4 reflection = texture(u_cubeMap, v_position.xyz);
     reflection.rgb = pow(reflection.rgb, vec3(0.4545454545));
     fragColor = reflection;
 }
